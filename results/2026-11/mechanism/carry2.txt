@@ -1,0 +1,47 @@
+[start] 2026-11-29 14:20:01 host=r22n3 nproc=8
+B=9 rate=0.3526 k1formula=0.4000 P(c=1)=0.4333
+  by n (steps since last O):  n0[share 0.353, P(c) 0.269, P(O) 0.140] n1[share 0.303, P(c) 0.513, P(O) 0.253] n2[share 0.227, P(c) 0.521, P(O) 0.508] n3[share 0.112, P(c) 0.554, P(O) 0.948] n4[share 0.006, P(c) 0.546, P(O) 1.000] n5[share 0.000, P(c) -nan, P(O) -nan]
+  by s0/B quarter of [0,2):  q0[share 0.445, P(c) 0.376] q1[share 0.243, P(c) 0.557] q2[share 0.243, P(c) 0.390] q3[share 0.069, P(c) 0.519]
+B=17 rate=0.3232 k1formula=0.3673 P(c=1)=0.4499
+  by n (steps since last O):  n0[share 0.323, P(c) 0.328, P(O) 0.051] n1[share 0.307, P(c) 0.506, P(O) 0.310] n2[share 0.212, P(c) 0.505, P(O) 0.487] n3[share 0.108, P(c) 0.511, P(O) 0.551] n4[share 0.049, P(c) 0.529, P(O) 0.974] n5[share 0.001, P(c) 0.522, P(O) 1.000]
+  by s0/B quarter of [0,2):  q0[share 0.416, P(c) 0.381] q1[share 0.275, P(c) 0.540] q2[share 0.218, P(c) 0.449] q3[share 0.091, P(c) 0.498]
+B=33 rate=0.3147 k1formula=0.3505 P(c=1)=0.4603
+  by n (steps since last O):  n0[share 0.315, P(c) 0.368, P(O) 0.015] n1[share 0.310, P(c) 0.503, P(O) 0.342] n2[share 0.204, P(c) 0.501, P(O) 0.485] n3[share 0.105, P(c) 0.502, P(O) 0.546] n4[share 0.048, P(c) 0.506, P(O) 0.606] n5[share 0.019, P(c) 0.516, P(O) 0.987]
+  by s0/B quarter of [0,2):  q0[share 0.394, P(c) 0.372] q1[share 0.296, P(c) 0.552] q2[share 0.206, P(c) 0.480] q3[share 0.104, P(c) 0.494]
+B=65 rate=0.3125 k1formula=0.3420 P(c=1)=0.4651
+  by n (steps since last O):  n0[share 0.313, P(c) 0.386, P(O) 0.004] n1[share 0.311, P(c) 0.501, P(O) 0.354] n2[share 0.201, P(c) 0.501, P(O) 0.484] n3[share 0.104, P(c) 0.500, P(O) 0.550] n4[share 0.047, P(c) 0.500, P(O) 0.604] n5[share 0.018, P(c) 0.503, P(O) 0.644]
+  by s0/B quarter of [0,2):  q0[share 0.383, P(c) 0.365] q1[share 0.306, P(c) 0.561] q2[share 0.202, P(c) 0.493] q3[share 0.110, P(c) 0.496]
+B=129 rate=0.3121 k1formula=0.3377 P(c=1)=0.4670
+  by n (steps since last O):  n0[share 0.312, P(c) 0.394, P(O) 0.001] n1[share 0.312, P(c) 0.501, P(O) 0.359] n2[share 0.200, P(c) 0.500, P(O) 0.483] n3[share 0.103, P(c) 0.500, P(O) 0.553] n4[share 0.046, P(c) 0.499, P(O) 0.606] n5[share 0.018, P(c) 0.501, P(O) 0.646]
+  by s0/B quarter of [0,2):  q0[share 0.378, P(c) 0.362] q1[share 0.310, P(c) 0.564] q2[share 0.200, P(c) 0.498] q3[share 0.112, P(c) 0.498]
+B=10 rate=0.4127 k1formula=0.3929 P(c=1)=0.4996
+  by n (steps since last O):  n0[share 0.413, P(c) 0.495, P(O) 0.146] n1[share 0.352, P(c) 0.499, P(O) 0.596] n2[share 0.142, P(c) 0.500, P(O) 0.489] n3[share 0.073, P(c) 0.528, P(O) 0.726] n4[share 0.020, P(c) 0.504, P(O) 1.000] n5[share 0.000, P(c) -nan, P(O) -nan]
+  by s0/B quarter of [0,2):  q0[share 0.246, P(c) 0.342] q1[share 0.377, P(c) 0.640] q2[share 0.156, P(c) 0.401] q3[share 0.220, P(c) 0.505]
+B=18 rate=0.4137 k1formula=0.3654 P(c=1)=0.5469
+  by n (steps since last O):  n0[share 0.414, P(c) 0.634, P(O) 0.088] n1[share 0.377, P(c) 0.479, P(O) 0.702] n2[share 0.113, P(c) 0.489, P(O) 0.500] n3[share 0.056, P(c) 0.502, P(O) 0.382] n4[share 0.035, P(c) 0.517, P(O) 0.848] n5[share 0.005, P(c) 0.508, P(O) 1.000]
+  by s0/B quarter of [0,2):  q0[share 0.215, P(c) 0.351] q1[share 0.393, P(c) 0.758] q2[share 0.118, P(c) 0.389] q3[share 0.275, P(c) 0.466]
+B=34 rate=0.4077 k1formula=0.3500 P(c=1)=0.5777
+  by n (steps since last O):  n0[share 0.408, P(c) 0.694, P(O) 0.046] n1[share 0.389, P(c) 0.496, P(O) 0.746] n2[share 0.099, P(c) 0.496, P(O) 0.456] n3[share 0.054, P(c) 0.503, P(O) 0.419] n4[share 0.031, P(c) 0.501, P(O) 0.414] n5[share 0.018, P(c) 0.509, P(O) 0.919]
+  by s0/B quarter of [0,2):  q0[share 0.206, P(c) 0.373] q1[share 0.397, P(c) 0.780] q2[share 0.103, P(c) 0.444] q3[share 0.294, P(c) 0.495]
+B=66 rate=0.4111 k1formula=0.3418 P(c=1)=0.6031
+  by n (steps since last O):  n0[share 0.411, P(c) 0.750, P(O) 0.029] n1[share 0.399, P(c) 0.502, P(O) 0.784] n2[share 0.086, P(c) 0.497, P(O) 0.442] n3[share 0.048, P(c) 0.498, P(O) 0.428] n4[share 0.028, P(c) 0.501, P(O) 0.387] n5[share 0.017, P(c) 0.500, P(O) 0.368]
+  by s0/B quarter of [0,2):  q0[share 0.191, P(c) 0.386] q1[share 0.404, P(c) 0.816] q2[share 0.088, P(c) 0.466] q3[share 0.316, P(c) 0.501]
+B=130 rate=0.4347 k1formula=0.3376 P(c=1)=0.6480
+  by n (steps since last O):  n0[share 0.435, P(c) 0.840, P(O) 0.016] n1[share 0.428, P(c) 0.501, P(O) 0.861] n2[share 0.060, P(c) 0.499, P(O) 0.443] n3[share 0.033, P(c) 0.498, P(O) 0.415] n4[share 0.019, P(c) 0.498, P(O) 0.378] n5[share 0.012, P(c) 0.500, P(O) 0.335]
+  by s0/B quarter of [0,2):  q0[share 0.139, P(c) 0.384] q1[share 0.431, P(c) 0.885] q2[share 0.060, P(c) 0.467] q3[share 0.370, P(c) 0.500]
+B=12 rate=0.3968 k1formula=0.3824 P(c=1)=0.5051
+  by n (steps since last O):  n0[share 0.397, P(c) 0.508, P(O) 0.132] n1[share 0.344, P(c) 0.497, P(O) 0.620] n2[share 0.131, P(c) 0.500, P(O) 0.391] n3[share 0.080, P(c) 0.528, P(O) 0.390] n4[share 0.049, P(c) 0.513, P(O) 1.000] n5[share 0.000, P(c) -nan, P(O) -nan]
+  by s0/B quarter of [0,2):  q0[share 0.265, P(c) 0.373] q1[share 0.367, P(c) 0.627] q2[share 0.172, P(c) 0.461] q3[share 0.196, P(c) 0.494]
+B=16 rate=0.3629 k1formula=0.3696 P(c=1)=0.4914
+  by n (steps since last O):  n0[share 0.363, P(c) 0.469, P(O) 0.061] n1[share 0.341, P(c) 0.499, P(O) 0.471] n2[share 0.180, P(c) 0.504, P(O) 0.556] n3[share 0.080, P(c) 0.522, P(O) 0.543] n4[share 0.036, P(c) 0.512, P(O) 1.000] n5[share 0.000, P(c) -nan, P(O) -nan]
+  by s0/B quarter of [0,2):  q0[share 0.297, P(c) 0.352] q1[share 0.351, P(c) 0.611] q2[share 0.196, P(c) 0.479] q3[share 0.156, P(c) 0.501]
+B=64 rate=0.3574 k1formula=0.3421 P(c=1)=0.5149
+  by n (steps since last O):  n0[share 0.357, P(c) 0.539, P(O) 0.008] n1[share 0.355, P(c) 0.502, P(O) 0.541] n2[share 0.163, P(c) 0.501, P(O) 0.539] n3[share 0.075, P(c) 0.500, P(O) 0.561] n4[share 0.033, P(c) 0.501, P(O) 0.646] n5[share 0.012, P(c) 0.505, P(O) 0.515]
+  by s0/B quarter of [0,2):  q0[share 0.288, P(c) 0.369] q1[share 0.356, P(c) 0.649] q2[share 0.165, P(c) 0.499] q3[share 0.191, P(c) 0.500]
+B=11 rate=0.3961 k1formula=0.3871 P(c=1)=0.4703
+  by n (steps since last O):  n0[share 0.396, P(c) 0.424, P(O) 0.160] n1[share 0.333, P(c) 0.493, P(O) 0.561] n2[share 0.146, P(c) 0.508, P(O) 0.451] n3[share 0.080, P(c) 0.523, P(O) 0.443] n4[share 0.045, P(c) 0.495, P(O) 1.000] n5[share 0.000, P(c) -nan, P(O) -nan]
+  by s0/B quarter of [0,2):  q0[share 0.327, P(c) 0.345] q1[share 0.324, P(c) 0.648] q2[share 0.177, P(c) 0.329] q3[share 0.172, P(c) 0.519]
+B=13 rate=0.3728 k1formula=0.3784 P(c=1)=0.4827
+  by n (steps since last O):  n0[share 0.373, P(c) 0.435, P(O) 0.062] n1[share 0.350, P(c) 0.508, P(O) 0.583] n2[share 0.146, P(c) 0.511, P(O) 0.428] n3[share 0.083, P(c) 0.532, P(O) 0.415] n4[share 0.049, P(c) 0.497, P(O) 1.000] n5[share 0.000, P(c) -nan, P(O) -nan]
+  by s0/B quarter of [0,2):  q0[share 0.327, P(c) 0.391] q1[share 0.321, P(c) 0.608] q2[share 0.181, P(c) 0.462] q3[share 0.171, P(c) 0.446]
+[end] 2026-11-29 14:20:11 rc=0
