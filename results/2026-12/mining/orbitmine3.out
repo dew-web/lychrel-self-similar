@@ -1,0 +1,71 @@
+[start] 2026-12-14 18:28:12 host=r12n4 nproc=32
+B=10 seeds -10..3000: palindrome 2328, self-similar 0, undecided 672
+B=11 seeds -11..3000: palindrome 2469, self-similar 0, undecided 531
+B=12 seeds -12..3000: palindrome 2272, self-similar 0, undecided 728
+B=13 seeds -13..3000: palindrome 2354, self-similar 0, undecided 646
+B=14 seeds -14..3000: palindrome 2347, self-similar 0, undecided 653
+B=15 seeds -15..3000: palindrome 2378, self-similar 0, undecided 622
+B=16 seeds -16..3000: palindrome 2302, self-similar 37, undecided 661
+B=17 seeds -17..3000: palindrome 2286, self-similar 0, undecided 714
+B=18 seeds -18..3000: palindrome 2286, self-similar 0, undecided 714
+B=19 seeds -19..3000: palindrome 2382, self-similar 0, undecided 618
+B=20 seeds -20..3000: palindrome 2354, self-similar 0, undecided 646
+B=21 seeds -21..3000: palindrome 2360, self-similar 0, undecided 640
+B=22 seeds -22..3000: palindrome 2403, self-similar 0, undecided 597
+B=23 seeds -23..3000: palindrome 2359, self-similar 0, undecided 641
+B=24 seeds -24..3000: palindrome 2313, self-similar 0, undecided 687
+B=25 seeds -25..3000: palindrome 2342, self-similar 0, undecided 658
+B=26 seeds -26..3000: palindrome 2403, self-similar 0, undecided 597
+B=27 seeds -27..3000: palindrome 2353, self-similar 0, undecided 647
+B=28 seeds -28..3000: palindrome 2371, self-similar 0, undecided 629
+B=29 seeds -29..3000: palindrome 2389, self-similar 0, undecided 611
+B=30 seeds -30..3000: palindrome 2375, self-similar 0, undecided 625
+B=31 seeds -31..3000: palindrome 2365, self-similar 0, undecided 635
+B=32 seeds -32..3000: palindrome 2351, self-similar 16, undecided 633
+B=33 seeds -33..3000: palindrome 2381, self-similar 0, undecided 619
+B=34 seeds -34..3000: palindrome 2393, self-similar 0, undecided 607
+B=35 seeds -35..3000: palindrome 2421, self-similar 0, undecided 579
+B=36 seeds -36..3000: palindrome 2384, self-similar 0, undecided 616
+B=37 seeds -37..3000: palindrome 2400, self-similar 0, undecided 600
+B=38 seeds -38..3000: palindrome 2376, self-similar 0, undecided 624
+B=39 seeds -39..3000: palindrome 2359, self-similar 0, undecided 641
+B=3 seeds -3..3000: palindrome 2375, self-similar 0, undecided 625
+B=40 seeds -40..3000: palindrome 2371, self-similar 0, undecided 629
+B=41 seeds -41..3000: palindrome 2369, self-similar 0, undecided 631
+B=42 seeds -42..3000: palindrome 2405, self-similar 0, undecided 595
+B=43 seeds -43..3000: palindrome 2373, self-similar 0, undecided 627
+B=44 seeds -44..3000: palindrome 2423, self-similar 0, undecided 577
+B=45 seeds -45..3000: palindrome 2431, self-similar 0, undecided 569
+B=46 seeds -46..3000: palindrome 2323, self-similar 0, undecided 677
+B=47 seeds -47..3000: palindrome 2342, self-similar 0, undecided 658
+B=48 seeds -48..3000: palindrome 2352, self-similar 0, undecided 648
+B=49 seeds -49..3000: palindrome 2390, self-similar 0, undecided 610
+B=4 seeds -4..3000: palindrome 2096, self-similar 155, undecided 749
+B=50 seeds -50..3000: palindrome 2406, self-similar 0, undecided 594
+B=51 seeds -51..3000: palindrome 2423, self-similar 0, undecided 577
+B=52 seeds -52..3000: palindrome 2401, self-similar 0, undecided 599
+B=53 seeds -53..3000: palindrome 2380, self-similar 0, undecided 620
+B=54 seeds -54..3000: palindrome 2357, self-similar 0, undecided 643
+B=55 seeds -55..3000: palindrome 2339, self-similar 0, undecided 661
+B=56 seeds -56..3000: palindrome 2401, self-similar 0, undecided 599
+B=57 seeds -57..3000: palindrome 2376, self-similar 0, undecided 624
+B=58 seeds -58..3000: palindrome 2379, self-similar 0, undecided 621
+B=59 seeds -59..3000: palindrome 2398, self-similar 0, undecided 602
+B=5 seeds -5..3000: palindrome 2203, self-similar 0, undecided 797
+B=60 seeds -60..3000: palindrome 2418, self-similar 0, undecided 582
+B=61 seeds -61..3000: palindrome 2379, self-similar 0, undecided 621
+B=62 seeds -62..3000: palindrome 2395, self-similar 0, undecided 605
+B=63 seeds -63..3000: palindrome 2398, self-similar 0, undecided 602
+B=64 seeds -64..3000: palindrome 2372, self-similar 7, undecided 621
+B=6 seeds -6..3000: palindrome 2213, self-similar 0, undecided 787
+B=7 seeds -7..3000: palindrome 2299, self-similar 0, undecided 701
+B=8 seeds -8..3000: palindrome 2299, self-similar 72, undecided 629
+B=9 seeds -9..3000: palindrome 2262, self-similar 0, undecided 738
+== kinds found
+    155 B=4 words=(3) (0)
+     72 B=8 words=(7) (0)
+     37 B=16 words=(15.) (0.)
+     16 B=32 words=(31.) (0.)
+      7 B=64 words=(63.) (0.)
+== scaling candidates
+[end] 2026-12-14 18:29:59 rc=0

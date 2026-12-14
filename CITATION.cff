@@ -28,5 +28,6 @@ abstract: >-
   model that reproduces the digit growth rate of 196 (0.41394 per step).
   The December 2026 additions give a second kind of provable family, with a single central
   run of one digit that cycles by doubling modulo B-1. Two such families in base 13 are proved
-  for all run lengths (families/base13_dial_period20.txt).
+  for all run lengths (families/base13_dial_period20.txt), and later families with a central run
+  of a periodic word: base 9 (words 2563 and 7612, period 40) and base 4 (period 12).
   Discovery dates and related work: docs/PRIORITY.md.

@@ -113,4 +113,10 @@ MIT (see [LICENSE](LICENSE)). Citation metadata: [CITATION.cff](CITATION.cff).
   - Words of length 1 and 2 collapse to uniform digits.
   - Words of length 3 and 4 have non-uniform cycles in every base tested.
 - **Carry counts from divisibility tests** (`explore/carrysum.c`): the digit sum and the alternating sum give the exact number of carries per step. It is almost exactly one carry per digit pair in every base.
+- **Families with a central run of a periodic word** (found later on 14 December, `docs/NOTES-2026-12-14-bulk.md`, part 3):
+  - Base 9: N(m) = TOP (2563)^m BOT, with a run of the four-digit word 2563. F^40(N(m)) = N(m+4), proved for all m >= 0 (smallest member 123 digits). A second base-9 family has the word 7612 and is proved for all m >= 1. Base 9 = 2^3+1 cannot have a run of one digit that cycles by doubling, but it can have a run of a longer word.
+  - Base 4: N(m) = TOP d^m BOT with d = 1 or 2. F^12(N(m)) = N(m+6), proved for all m >= 0 (smallest members 34 and 24 digits).
+  - Proofs: `scripts/symbolic_proof_w.py`, the symbolic computation with the number of repetitions of a word kept as a linear form in m. Numbers: `families/base9_word_period40.txt`, `families/base4_dial_period12.txt`.
+  - How they were found: a periodic run passes carries through only when every column sum is B-1 (the Seal-Brown case); any other periodic run fixes the carries, so the ends and the middle decouple, and a run that folds over the center needs no center string. `explore/foldcheck.py` picks such runs out of the cycles found by `src/outauto2cyc.c`.
+- **Orbit mining** (`explore/orbitmine.c`): running reverse-and-add from small numbers, from structured random numbers and from repeated words in bases 3-64, the only orbits that settle into a self-similar family are Seal-Brown families in bases that are powers of 2. In other bases the families attract nothing.
 - Results of these runs are in `results/2026-12/`.
