@@ -11,6 +11,7 @@ Git commit dates are set by the author and are not evidence on their own; the da
 | all versions (concept DOI) | [10.5281/zenodo.23289048](https://doi.org/10.5281/zenodo.23289048) | – | always resolves to the latest version |
 | first version | [10.5281/zenodo.23289049](https://doi.org/10.5281/zenodo.23289049) | 2026-10-10 22:49:03 (2026-10-11 07:49 JST) | the repository as of commit `af89ef4` |
 | v2026.11.27 | [10.5281/zenodo.24581754](https://doi.org/10.5281/zenodo.24581754) | 2026-11-27 08:20:11 (17:20 JST) | the repository as of the release `v2026.11.27` (commit `5d8851e`), including all results pushed on 2026-11-21 |
+| v2026.12.14 | [10.5281/zenodo.25183741](https://doi.org/10.5281/zenodo.25183741) | 2026-12-14 08:45:11 (17:45 JST) | the repository as of the release `v2026.12.14` (commit `ac04293`), including the base-13 families with a central run |
 
 Each Zenodo version stores a zip file of the whole repository at that time, so its contents can be checked against the dates.
 
