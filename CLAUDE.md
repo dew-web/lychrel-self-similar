@@ -73,3 +73,14 @@ claude.ai のチャットで進めた「196問題（逆順加算）」の研究�
 - **桁あふれが奇数個のパターン**は、端の周期 P、数全体の周期 2P。`outauto2 -odd` で端を調べ、中心は ov と信号を 2 回くり返して調べる。
 - **TSUBAME の料金:** node_f 1 時間で約 1 ポイント（学内 約 62.5 円）。cpu_4 は 0.015、cpu_80 は 0.3、gpu_1 は 0.2 ポイント／時間。この研究のジョブはどれも 1 ポイント未満。ログインノードで numpy を使うときは `OPENBLAS_NUM_THREADS=1` を付ける（付けないと落ちる）。
 - **緩和の実験:** 2^b 進法の跳ね上がりは「N が b 回続いた直後の O」だけが原因。2^b+1 進法では λ が下がる。GPU 版は `explore/relax_gpu.py`（PyTorch の入った Apptainer コンテナで実行）。
+
+## 2026-12 の追加
+くわしくは `docs/NOTES-2026-12-01-mechanism.md`（桁の増え方の基数依存の仕組み）と `docs/NOTES-2026-12-14-bulk.md`（ダイヤル数型）。
+- **証明できる2つ目の型（ダイヤル数型）:** 中央に1種類の数字の列があり、その数字が B−1 を法とした倍々で巡る族 N(m) = TOP d^m BOT。
+  - 13進で2つ見つけ、m ≥ 1 のすべてで証明した（`families/base13_dial_period20.txt`、`scripts/symbolic_proof_c.py`）。
+- **新しいプログラム:**
+  - `src/outauto2cyc.c`: `-cyc` で端の自動機械の閉路（端＋周期的な列）を探す。`-w` で `cyc_*.txt` を書く。
+  - `src/coreauto2t.c`: 周期的な列から中心を合わせる。引数は `cyc_*.txt` と、ov のくり返し回数 m。δ が列の長さの倍数になるよう m を選ぶ。
+  - `explore/bulkmap.c`: 周期語の本体の写像。
+- **未決:** 長さ2以上の周期語の列（5・7・13進）の中心は、状態数の上限 2^24 で未決。基数3〜40の全走査は `runs/typecscan.sh`。
+- **注意:** `runs/typecscan.sh` の「terminals=」の数え方は誤り（`grep -c terminal` が要約行も数える）。結果は `work/typec/C_*.txt` の "terminal cin" 行で見ること。
