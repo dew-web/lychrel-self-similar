@@ -1,0 +1,5 @@
+[start] 2026-12-13 09:18:56 host=r15n2
+atlas_rep2/B37_P20: patterns=107 with_outer_solution=0 inconclusive=1 maxreach=5368703064 sumreach=5555798682  rc=0 cores: 0 found
+atlas_rep2/B34_P20:  rc=124 cores: 0 found
+atlas_rep2/B30_P20:  rc=124 cores: 0 found
+[end] 2026-12-14 08:18:56 rc=0

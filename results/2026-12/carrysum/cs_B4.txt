@@ -1,0 +1,5 @@
+# carrysum: base 4, start rand:500:3, 300000 steps after 3000, final 140022 digits; identity mismatches = 0
+C/(D/2) (carries per digit pair): mean 1.0000 sd 0.0106  lag-1 corr -0.080  min 0.8640
+  after O (46.1%): C/(D/2) mean 1.0000 sd 0.0111 | K/sqrt(D/2) mean +0.0029 sd 0.4665
+  after N (53.9%): C/(D/2) mean 1.0001 sd 0.0102 | K/sqrt(D/2) mean +0.0010 sd 0.5471
+steps with K = 0: 0.0077

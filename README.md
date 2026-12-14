@@ -96,3 +96,20 @@ MIT (see [LICENSE](LICENSE)). Citation metadata: [CITATION.cff](CITATION.cff).
 - **New search programs**: `src/outauto2.c` (outer automaton with the rotation symmetry factored out), `src/outauto2p.c` (OpenMP), `src/coreauto2w.c` and `src/coreauto2wp.c` (center automaton with 256-bit keys). `make new`, `make parallel`.
 - **Two-ended window model** (`explore/window*.c`, `docs/NOTES-2026-11-18-window.md`): following only the outer few digits at each end, with the carry from the middle replaced by a coin, reproduces the growth of 196 (0.41394 digits per step against 0.41393 measured).
 - The draft paper on the base-9 family is kept private until it has been checked by an expert.
+
+## Added in December 2026
+- **A second kind of provable family: a central run of one digit that cycles by doubling** (`docs/NOTES-2026-12-14-bulk.md`).
+  - In base 13 we found two families of the form N(m) = TOP d^m BOT. Each step, the central digit moves 8 -> 4 -> 8 (doubling modulo B-1 = 12, as in the digits of a cyclic number).
+  - Twenty steps map N(m) to N(m+6) with no palindrome on the way:
+    - d = 8, ends of 53 digits each, proved for all m >= 1 (smallest member 107 digits);
+    - d = 4, ends of 73 digits each, proved for all m >= 1 (smallest member 147 digits).
+  - The proofs use `scripts/symbolic_proof_c.py`, the run-length symbolic computation applied to one central run. The families are also checked directly for 3,000 steps.
+  - Numbers in `families/base13_dial_period20.txt`. Not yet reviewed by an expert.
+- **Search tools for the new kind**:
+  - `src/outauto2cyc.c` (`-cyc`) finds cycles of the outer automaton, that is, end strings followed by an infinite periodic tail other than 0/(B-1).
+  - `src/coreauto2t.c` closes such a tail with a center. It rediscovers the known base-26 family when given its 0/(B-1) run as a tail of length 1.
+- **Periodic-word bulks** (`explore/bulkmap.c`): the map on a long periodic middle is exact and finite.
+  - Words of length 1 and 2 collapse to uniform digits.
+  - Words of length 3 and 4 have non-uniform cycles in every base tested.
+- **Carry counts from divisibility tests** (`explore/carrysum.c`): the digit sum and the alternating sum give the exact number of carries per step. It is almost exactly one carry per digit pair in every base.
+- Results of these runs are in `results/2026-12/`.
