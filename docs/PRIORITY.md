@@ -13,6 +13,8 @@ Git commit dates are set by the author and are not evidence on their own; the da
 | v2026.11.27 | [10.5281/zenodo.24581754](https://doi.org/10.5281/zenodo.24581754) | 2026-11-27 08:20:11 (17:20 JST) | the repository as of the release `v2026.11.27` (commit `5d8851e`), including all results pushed on 2026-11-21 |
 | v2026.12.14 | [10.5281/zenodo.25183741](https://doi.org/10.5281/zenodo.25183741) | 2026-12-14 08:45:11 (17:45 JST) | the repository as of the release `v2026.12.14` (commit `ac04293`), including the base-13 families with a central run |
 | v2026.12.14.2 | [10.5281/zenodo.25185083](https://doi.org/10.5281/zenodo.25185083) | 2026-12-14 09:37:04 (18:37 JST) | the repository as of the release `v2026.12.14.2` (commit `268b86c`), including the base-9 and base-4 families with a central run of a periodic word |
+| v2026.12.16 | [10.5281/zenodo.25290060](https://doi.org/10.5281/zenodo.25290060) | 2026-12-16 12:19:40 (21:19 JST) | the repository as of the release `v2026.12.16` (commit `bfc6944`), including the base-6 two-run families and the faster center automaton |
+| v2026.12.17 | [10.5281/zenodo.25300068](https://doi.org/10.5281/zenodo.25300068) | 2026-12-16 16:47:36 (12-17 01:47 JST) | the repository as of the release `v2026.12.17` (commit `af6c6a2`), with two-layer lockstep pruning |
 
 Each Zenodo version stores a zip file of the whole repository at that time, so its contents can be checked against the dates.
 

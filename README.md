@@ -5,7 +5,8 @@
 Archived at Zenodo: all versions [10.5281/zenodo.23289048](https://doi.org/10.5281/zenodo.23289048);
 first version (11 October 2026) [10.5281/zenodo.23289049](https://doi.org/10.5281/zenodo.23289049);
 November results (released 27 November 2026) [10.5281/zenodo.24581754](https://doi.org/10.5281/zenodo.24581754);
-December results (released 14 December 2026) [10.5281/zenodo.25183741](https://doi.org/10.5281/zenodo.25183741), with the periodic-word families [10.5281/zenodo.25185083](https://doi.org/10.5281/zenodo.25185083).
+December results (released 14 December 2026) [10.5281/zenodo.25183741](https://doi.org/10.5281/zenodo.25183741), with the periodic-word families [10.5281/zenodo.25185083](https://doi.org/10.5281/zenodo.25185083);
+faster search and the base-6 families (16 December 2026) [10.5281/zenodo.25290060](https://doi.org/10.5281/zenodo.25290060); two-layer lockstep pruning (17 December 2026) [10.5281/zenodo.25300068](https://doi.org/10.5281/zenodo.25300068).
 When and where each result was first made public: [docs/PRIORITY.md](docs/PRIORITY.md).
 
 Code and data for an exploration of the reverse-and-add ("196") problem:
