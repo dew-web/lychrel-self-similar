@@ -1,0 +1,18 @@
+[start] 2026-12-16 22:25:39 host=r4n2 nproc=16
+== 4t: 19進 周期16、深さ11まで
+    32.9 s    s0=0 par0=0 depth 1: new 2, stored 3, dropped(dead) 254, dead-cache hits 0
+== 4t: 19進 周期16、深さ無制限
+    96.7 s    s0=0 par0=0 depth 1: new 2, stored 3, dropped(dead) 254, dead-cache hits 0
+== 4t: 6進 Seal–Brown 型 周期12
+     2.4 s    s0=0 par0=0 depth 1: new 20, stored 21, dropped(dead) 44, dead-cache hits 0
+== 4t: 5進 周期32、深さ10まで
+  8295.6 s    s0=0 par0=0 depth 1: new 2583, stored 2584, dropped(dead) 62953, dead-cache hits 0
+== 5t: 19進 周期16、深さ11まで
+     6.3 s    s0=0 par0=0 depth 1: new 2, stored 3, dropped(dead) 603, dead-cache hits 0
+== 5t: 19進 周期16、深さ無制限
+    19.2 s    s0=0 par0=0 depth 1: new 2, stored 3, dropped(dead) 603, dead-cache hits 0
+== 5t: 6進 Seal–Brown 型 周期12
+     0.8 s    s0=0 par0=0 depth 1: new 20, stored 21, dropped(dead) 151, dead-cache hits 0
+== 5t: 5進 周期32、深さ10まで
+   111.9 s    s0=0 par0=0 depth 1: new 2583, stored 2584, dropped(dead) 23154, dead-cache hits 0
+[end] 2026-12-17 00:48:26 rc=0

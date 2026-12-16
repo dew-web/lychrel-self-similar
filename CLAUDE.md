@@ -87,7 +87,7 @@ claude.ai のチャットで進めた「196問題（逆順加算）」の研究�
 
 ## 2026-12-16 の追加（探索の高速化）
 くわしくは `docs/ALGORITHM-core.md`。
-- **中心の自動機械は `src/coreauto4t.c` を使う**（旧 `coreauto2w` / `coreauto2t` の後継）。
+- **中心の自動機械は `src/coreauto5t.c` を使う**（2層同時の深さ優先探索。`coreauto4t.c` の後継で、使い方は同じ）。`coreauto4t.c` は旧 `coreauto2w` / `coreauto2t` の後継。
   - 状態は列和だけを持ち、1層の先読みで行き止まりを捨て、OpenMP で並列化している。
   - 使い方: `coreauto4t cycfile m`（周期語の列）、`coreauto4t -run B ov cin outerfile`（Seal–Brown 型）。
   - コンパイル: `-fopenmp -DDB=… -DKW=…`。DB は 2B−2 < 2^DB − 2 になるように、KW はキーのビット数が足りるように選ぶ。

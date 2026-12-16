@@ -126,5 +126,5 @@ MIT (see [LICENSE](LICENSE)). Citation metadata: [CITATION.cff](CITATION.cff).
   - The outer automaton (`src/outauto3.c`) uses the same idea and does about B/2 times less work, with identical results.
   - Re-running the 45 Seal-Brown centers left undecided at 2^30 states settled 44 of them. It found families in bases 6, 11, 17, 20 and 50.
   - **Base 6:** N(m) = TOP 5^m CEN 0^m BOT (and with the runs swapped), F^12(N(m)) = N(m+3), centers of about 100 digits. Proved for all m by `scripts/symbolic_proof2.py`, which handles runs whose lengths differ by one at some phases. Numbers in `families/base6_period12.txt`. Not yet reviewed by an expert.
-  - The periodic-word tails of pattern 01 in bases 7, 13 and 19 have no center of any length.
+  - With two-layer lockstep pruning (`src/coreauto5t.c`, up to 74 times faster than the previous version on the hardest case), all 45 previously undecided centers are settled. The periodic-word tails of pattern 01 in bases 5, 7, 13 and 19 have no center of any length.
 - Results of these runs are in `results/2026-12/`.

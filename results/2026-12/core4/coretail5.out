@@ -1,0 +1,10 @@
+[start] 2026-12-17 01:38:17 host=r21n7 nproc=16
+== 5進 周期32（偶奇とも）
+B=5 P=32 (ov 01 x 16) L=8 s0=0 par0=0 delta=8  stored=17141103 dropped=1531696979 depth=16  => no core of ANY length
+B=5 P=32 (ov 01 x 16) L=8 s0=0 par0=1 delta=8  stored=17141103 dropped=1531696979 depth=16  => no core of ANY length
+summary: none
+== 7進 Seal–Brown 型 周期24（桁あふれ奇数個、以前の未決）
+B=7 P=24 par0=0 delta=5  stored=16927394 dropped=1915665828 depth=54  => no core of ANY length
+B=7 P=24 par0=1 delta=5  stored=16927394 dropped=1915665828 depth=54  => no core of ANY length
+summary: none
+[end] 2026-12-17 01:45:29 rc=0

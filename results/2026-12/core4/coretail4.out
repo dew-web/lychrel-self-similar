@@ -18,3 +18,7 @@ summary: none
   s0=0 par0=1 depth 11: new 41, stored 283, dropped(dead) 749394, dead-cache hits 0
   s0=0 par0=1 depth 12: new 0, stored 283, dropped(dead) 917272, dead-cache hits 0
 == B=5 m=16 work/wordscan/B5_P2-odd/cyc_B5_P2_ov01_0.txt
+B=5 P=32 (ov 01 x 16) L=8 s0=0 par0=0 delta=8  stored=17141103 dropped=65903642410 depth=16  => no core of ANY length
+  s0=0 par0=1 depth 6: new 99316, stored 201473, dropped(dead) 733396087, dead-cache hits 0
+  s0=0 par0=1 depth 7: new 117718, stored 319191, dropped(dead) 827395461, dead-cache hits 0
+[end] 2026-12-16 23:05:58 rc=0
