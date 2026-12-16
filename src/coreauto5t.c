@@ -118,7 +118,7 @@ typedef struct {
     int probe_ok, close_found, cl_mid0, cl_pair0[2], ch_s0; int64_t curidx;
     kkey *ok; int32_t *op; uint8_t *os; int64_t on, ocap;      // 新しい状態の一時置き場
     kkey *dc; uint8_t *dcv;                                      // 行き止まりの記憶（直接写像）
-    long dropped, dchit;
+    long dropped, dchit, nodes, leaves, pruned_at[MAXP + 1];   // 統計: 深さ優先探索の節の数、位相 P に届いた枝、位相ごとの刈り込み
     uint64_t G[MAXP + 1][GW], GcP[MAXP + 1][GW], GcM[MAXP + 1];   // 孫の対の集合、閉じ込み最初の層の対・中央1桁の集合
 } ctx_t;
 static void out_push(ctx_t *c, const kkey *k, int32_t parent, int s0) {
@@ -210,7 +210,9 @@ static inline int any_match(const uint64_t *b, const int *e) {
 static inline int empty(const uint64_t *b) { for (int w = 0; w < NWB; w++) if (b[w]) return 0; return 1; }
 static void norm_dfs(ctx_t *c, int t, int lo, int hi) {
     st_t *S = &c->S, *N = &c->N;
+    c->nodes++;
     if (t == P) {
+        c->leaves++;
         if (!lag_match(S->lag[0], lo, hi)) return;
         for (int i = 0; i + 1 < DELTA; i++) { N->lag[i][0] = S->lag[i + 1][0]; N->lag[i][1] = S->lag[i + 1][1]; }
         N->lag[DELTA - 1][0] = c->ch_s0; N->lag[DELTA - 1][1] = SUMF;
@@ -252,7 +254,7 @@ static void norm_dfs(ctx_t *c, int t, int lo, int hi) {
                     bset(P1, (vv % B) * B + (ov ? ph : ww % B)); } }
             }
             c->GcM[t + 1] = M1;
-            if (empty(G1) && empty(P1) && !M1) { c->dropped++; continue; }      // 孫も閉じ込みも作れない: この枝を打ち切る
+            if (empty(G1) && empty(P1) && !M1) { c->dropped++; c->pruned_at[t]++; continue; }      // 孫も閉じ込みも作れない: この枝を打ち切る
         }
         norm_dfs(c, t + 1, lo2, OV[t] ? S->ph[t] : h);
     }
@@ -386,6 +388,14 @@ int main(int argc, char **argv) {
                 for (int sm = 0; sm <= 2 * B - 2; sm++) { int lo = sm < B ? sm : B - 1; memset(&c->N, 0, sizeof c->N); c->ch_s0 = sm; norm_dfs(c, 0, lo, sm - lo); }
             }
             // 3. 新しい状態を表に入れる（重複を除く）
+            if (getenv("STATS")) {
+                long nd = 0, lf = 0, pr[MAXP + 1] = {0};
+                for (int i = 0; i < nth; i++) { nd += C[i].nodes; lf += C[i].leaves; for (int t = 0; t <= P; t++) { pr[t] += C[i].pruned_at[t]; C[i].pruned_at[t] = 0; } C[i].nodes = C[i].leaves = 0; }
+                long ex = lend - lstart;
+                fprintf(stderr, "  STATS depth %d: expanded %ld states, DFS nodes %ld (%.1f per state), reached phase P %ld (%.2f per state); pruned by phase:", depth + 1, ex, nd, (double)nd / ex, lf, (double)lf / ex);
+                for (int t = 0; t < P; t++) if (pr[t]) fprintf(stderr, " t%d:%ld", t, pr[t]);
+                fprintf(stderr, "\n");
+            }
             for (int i = 0; i < nth && !cap_hit; i++) {
                 for (int64_t j = 0; j < C[i].on && !cap_hit; j++) insert(&C[i].ok[j], C[i].op[j], C[i].os[j]);
                 C[i].on = 0; dropped += C[i].dropped; dchit += C[i].dchit; C[i].dropped = C[i].dchit = 0;

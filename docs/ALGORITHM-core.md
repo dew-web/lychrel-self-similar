@@ -1,5 +1,7 @@
 # 中心の自動機械の高速化（2026-12-16〜17）
 
+正しさの証明と計算量の解析（定理、上界、下限との比較、実測の定数）は `docs/ALGORITHM-core-proofs.md`。
+
 `src/coreauto5t.c`（中心、最新）、`src/coreauto4t.c`（中心、改良1〜4）と `src/outauto3.c`（端）の設計と計算量。旧版は `coreauto2w.c` / `coreauto2t.c` / `outauto2cyc.c`。
 
 ## 1. 問題
