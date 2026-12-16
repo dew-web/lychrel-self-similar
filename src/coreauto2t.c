@@ -199,6 +199,11 @@ int main(int argc, char **argv) {
         for (int t = 0; t < P; t++) { PAR[t + 1] = PAR[t] ^ OV[t]; OO[t + 1] = OO[t] + (OV[t] && PAR[t] == 1); }
         DELTA = OO[P];
         if (DELTA < 1 || DELTA > 31 || 2 * P + DB * nov + 2 * DB * DELTA > 256) { fprintf(stderr, "key too long or delta=0: P=%d nov=%d delta=%d\n", P, nov, DELTA); continue; }
+        // 出発位置の対称性: 時間を j·P0 ずらすと（偶奇が同じなら）、中心が列の OO[j·P0] 先から始まる同じ族になる。
+        // だから s0 は「s0 + OO[j·P0] (mod L)」で移り合う組の代表（最小のもの）だけ試せばよい
+        { int skip = 0; for (int j = 1; j < m && !skip; j++) if (PAR[j * P0] == PAR0) { int r = ((s0 - OO[j * P0]) % L + L) % L; if (r < s0) skip = 1; }
+          if (skip) { printf("B=%d P=%d L=%d s0=%d par0=%d: equivalent to a smaller s0 by time shift, skipped\n", B, P, L, s0, PAR0); continue; } }
+        if (DELTA % L) { printf("B=%d P=%d L=%d par0=%d delta=%d: delta is not a multiple of L, skipped\n", B, P, L, PAR0, DELTA); continue; }
         st_t R; memset(&R, 0, sizeof R);
         for (int t = 0; t < P; t++) { R.lam[t] = SCB[s0][t % P0]; R.mu[t] = SCA[s0][t % P0]; if (OV[t]) R.ph[t] = SPD[s0][t % P0]; }
         for (int i = 0; i < DELTA; i++) { int k = ((s0 - DELTA + i) % L + L) % L; R.lag[i][0] = TB[0][K + k]; R.lag[i][1] = TA[0][K + k]; }
@@ -206,7 +211,9 @@ int main(int argc, char **argv) {
         NE = 0; cap_hit = 0;
         insert(pack(&R), -1, -1, -1);
         int64_t acc = -1; int acc_m = -1, acc_lo = -1, acc_hi = -1;
+        int64_t lend = NE; int depth = 0;
         for (int64_t q = 0; q < NE && !cap_hit; q++) {
+            if (q == lend) { depth++; fprintf(stderr, "  s0=%d par0=%d depth %d: %lld states so far\n", s0, PAR0, depth, (long long)NE); lend = NE; }
             st_t Sx; unpack(E[q].key, &Sx); close_found = 0; CS[0] = Sx; close_layer(0, &CS[0]);
             if (close_found) { acc = q; acc_m = cl_mid0; acc_lo = cl_pair0[0]; acc_hi = cl_pair0[1]; break; }
             close_found = 0;

@@ -1,0 +1,9 @@
+[start] 2026-12-17 02:14:33 host=r20n2 nproc=8
+== totals
+     42 old=FOUND new=FOUND
+    189 old=none new=none
+     12 old=undecided new=FOUND
+    122 old=undecided new=none
+      7 old=undecided new=undecided
+== disagreements where both decided
+[end] 2026-12-17 04:38:11 rc=0
