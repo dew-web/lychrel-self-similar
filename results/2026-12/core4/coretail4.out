@@ -1,0 +1,20 @@
+[start] 2026-12-16 20:03:47 host=r6n4 nproc=16
+== B=19 m=8 work/wordscan/B19_P2-odd/cyc_B19_P2_ov01_0.txt
+B=19 P=16 (ov 01 x 8) L=4 s0=0 par0=0 delta=4  stored=621053 dropped=112720075 depth=23  => no core of ANY length
+B=19 P=16 (ov 01 x 8) L=4 s0=0 par0=1 delta=4  stored=621053 dropped=112720423 depth=23  => no core of ANY length
+summary: none
+  s0=0 par0=1 depth 22: new 3491, stored 621053, dropped(dead) 112093391, dead-cache hits 0
+  s0=0 par0=1 depth 23: new 0, stored 621053, dropped(dead) 112720423, dead-cache hits 0
+== B=13 m=10 work/cycdump/cyc_B13_P2_ov01_0.txt
+B=13 P=20 (ov 01 x 10) L=5 s0=0 par0=0 delta=5  stored=62962 dropped=41582349 depth=11  => no core of ANY length
+B=13 P=20 (ov 01 x 10) L=5 s0=0 par0=1 delta=5  stored=62962 dropped=41582349 depth=11  => no core of ANY length
+summary: none
+  s0=0 par0=1 depth 10: new 12125, stored 62962, dropped(dead) 31120141, dead-cache hits 0
+  s0=0 par0=1 depth 11: new 0, stored 62962, dropped(dead) 41582349, dead-cache hits 0
+== B=7 m=12 work/wordscan/B7_P2-odd/cyc_B7_P2_ov01_0.txt
+B=7 P=24 (ov 01 x 12) L=6 s0=0 par0=0 delta=6  stored=283 dropped=917272 depth=12  => no core of ANY length
+B=7 P=24 (ov 01 x 12) L=6 s0=0 par0=1 delta=6  stored=283 dropped=917272 depth=12  => no core of ANY length
+summary: none
+  s0=0 par0=1 depth 11: new 41, stored 283, dropped(dead) 749394, dead-cache hits 0
+  s0=0 par0=1 depth 12: new 0, stored 283, dropped(dead) 917272, dead-cache hits 0
+== B=5 m=16 work/wordscan/B5_P2-odd/cyc_B5_P2_ov01_0.txt

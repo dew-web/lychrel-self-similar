@@ -119,4 +119,12 @@ MIT (see [LICENSE](LICENSE)). Citation metadata: [CITATION.cff](CITATION.cff).
   - Proofs: `scripts/symbolic_proof_w.py`, the symbolic computation with the number of repetitions of a word kept as a linear form in m. Numbers: `families/base9_word_period40.txt`, `families/base4_dial_period12.txt`.
   - How they were found: a periodic run passes carries through only when every column sum is B-1 (the Seal-Brown case); any other periodic run fixes the carries, so the ends and the middle decouple, and a run that folds over the center needs no center string. `explore/foldcheck.py` picks such runs out of the cycles found by `src/outauto2cyc.c`.
 - **Orbit mining** (`explore/orbitmine.c`): running reverse-and-add from small numbers, from structured random numbers and from repeated words in bases 3-64, the only orbits that settle into a self-similar family are Seal-Brown families in bases that are powers of 2. In other bases the families attract nothing.
+- **Faster search programs and a base-6 family** (`docs/ALGORITHM-core.md`):
+  - Reverse-and-add depends only on the column sums a_i + a_{D-1-i}. The center automaton (`src/coreauto4t.c`) therefore stores sums instead of digit pairs.
+  - It also discards states that can neither be extended nor closed (one-layer lookahead), and runs in parallel with OpenMP.
+  - On a base-19 test case, the old program stopped at layer 4 with 16.8 million states. The new one reaches layer 11 in 12.6 s on 8 threads with 0.25 million stored states.
+  - The outer automaton (`src/outauto3.c`) uses the same idea and does about B/2 times less work, with identical results.
+  - Re-running the 45 Seal-Brown centers left undecided at 2^30 states settled 44 of them. It found families in bases 6, 11, 17, 20 and 50.
+  - **Base 6:** N(m) = TOP 5^m CEN 0^m BOT (and with the runs swapped), F^12(N(m)) = N(m+3), centers of about 100 digits. Proved for all m by `scripts/symbolic_proof2.py`, which handles runs whose lengths differ by one at some phases. Numbers in `families/base6_period12.txt`. Not yet reviewed by an expert.
+  - The periodic-word tails of pattern 01 in bases 7, 13 and 19 have no center of any length.
 - Results of these runs are in `results/2026-12/`.

@@ -4,8 +4,8 @@ title: "Self-similar reverse-and-add cycles and a base-9 Lychrel family"
 authors:
   - family-names: "Kusayama"
     given-names: "Yuki"
-version: "2026.12.14"
-date-released: 2026-12-14
+version: "2026.12.16"
+date-released: 2026-12-16
 doi: 10.5281/zenodo.23289048
 license: MIT
 repository-code: "https://github.com/dew-web/lychrel-self-similar"
@@ -30,4 +30,7 @@ abstract: >-
   run of one digit that cycles by doubling modulo B-1. Two such families in base 13 are proved
   for all run lengths (families/base13_dial_period20.txt), and later families with a central run
   of a periodic word: base 9 (words 2563 and 7612, period 40) and base 4 (period 12).
+  A faster center automaton (column sums, lookahead pruning, OpenMP) then settled 44 of 45
+  previously undecided Seal-Brown centers and gave two-run families in base 6 (period 12),
+  proved for all run lengths (families/base6_period12.txt).
   Discovery dates and related work: docs/PRIORITY.md.

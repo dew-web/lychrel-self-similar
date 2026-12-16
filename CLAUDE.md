@@ -84,3 +84,14 @@ claude.ai のチャットで進めた「196問題（逆順加算）」の研究�
   - `explore/bulkmap.c`: 周期語の本体の写像。
 - **未決:** 長さ2以上の周期語の列（5・7・13進）の中心は、状態数の上限 2^24 で未決。基数3〜40の全走査は `runs/typecscan.sh`。
 - **注意:** `runs/typecscan.sh` の「terminals=」の数え方は誤り（`grep -c terminal` が要約行も数える）。結果は `work/typec/C_*.txt` の "terminal cin" 行で見ること。
+
+## 2026-12-16 の追加（探索の高速化）
+くわしくは `docs/ALGORITHM-core.md`。
+- **中心の自動機械は `src/coreauto4t.c` を使う**（旧 `coreauto2w` / `coreauto2t` の後継）。
+  - 状態は列和だけを持ち、1層の先読みで行き止まりを捨て、OpenMP で並列化している。
+  - 使い方: `coreauto4t cycfile m`（周期語の列）、`coreauto4t -run B ov cin outerfile`（Seal–Brown 型）。
+  - コンパイル: `-fopenmp -DDB=… -DKW=…`。DB は 2B−2 < 2^DB − 2 になるように、KW はキーのビット数が足りるように選ぶ。
+  - 環境変数: CORE_CAP_LOG、MAXDEPTH、OMP_NUM_THREADS、ALIVE=0。
+- **端の自動機械の高速版は `src/outauto3.c`**（outauto2cyc と同じ結果で、約 B/2 倍速い）。
+- **注意:** 以前の `runs/rerun_undecided.sh` は、中心の信号 cin と照合せずに端のファイルを選んでいた。そのため「未決」に、中心が見つかっていた件が混ざっていた。`runs/sbcore4.sh` は、cin が一致する端のファイルを選ぶ。
+- **6進の族:** 周期12、`families/base6_period12.txt`。証明は `scripts/symbolic_proof2.py`（2本の列の長さが位相でずれる場合に対応）。
