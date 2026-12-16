@@ -91,7 +91,7 @@ claude.ai のチャットで進めた「196問題（逆順加算）」の研究�
   - 状態は列和だけを持ち、1層の先読みで行き止まりを捨て、OpenMP で並列化している。
   - 使い方: `coreauto4t cycfile m`（周期語の列）、`coreauto4t -run B ov cin outerfile`（Seal–Brown 型）。
   - コンパイル: `-fopenmp -DDB=… -DKW=…`。DB は 2B−2 < 2^DB − 2 になるように、KW はキーのビット数が足りるように選ぶ。
-  - 環境変数: CORE_CAP_LOG、MAXDEPTH、OMP_NUM_THREADS、ALIVE=0。
+  - 環境変数: CORE_CAP_LOG、MAXDEPTH、OMP_NUM_THREADS、ALIVE=0、LOOK=2（2段の先読み。メモリは 2〜7.5 分の1、時間は 3〜30% 増）、STATS=1（探索の内訳）。
 - **端の自動機械の高速版は `src/outauto3.c`**（outauto2cyc と同じ結果で、約 B/2 倍速い）。
 - **注意:** 以前の `runs/rerun_undecided.sh` は、中心の信号 cin と照合せずに端のファイルを選んでいた。そのため「未決」に、中心が見つかっていた件が混ざっていた。`runs/sbcore4.sh` は、cin が一致する端のファイルを選ぶ。
 - **6進の族:** 周期12、`families/base6_period12.txt`。証明は `scripts/symbolic_proof2.py`（2本の列の長さが位相でずれる場合に対応）。

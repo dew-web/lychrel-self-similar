@@ -1,0 +1,10 @@
+[start] 2026-12-17 04:41:07 host=r6n2 nproc=16
+== LOOK=1
+    18.4 s  stored=621053 dropped=183351594 depth=23  => no core of ANY length|stored=621053 dropped=183351594 depth=23  => no core of ANY length|
+     0.8 s  stored=250636 dropped=10450662 depth=49  => CORE FOUND |stored=237896 dropped=9923019 depth=48  => CORE FOUND |
+   330.5 s  stored=17141103 dropped=1531696979 depth=16  => no core of ANY length|stored=17141103 dropped=1531696979 depth=16  => no core of ANY length|
+== LOOK=2
+    24.3 s  stored=139519 dropped=49537233 depth=23  => no core of ANY length|stored=349479 dropped=106871601 depth=23  => no core of ANY length|
+     1.0 s  stored=72199 dropped=3761000 depth=49  => CORE FOUND |stored=146092 dropped=6592037 depth=48  => CORE FOUND |
+   342.2 s  stored=2288123 dropped=405307304 depth=16  => no core of ANY length|stored=8842214 dropped=874989918 depth=16  => no core of ANY length|
+[end] 2026-12-17 04:53:05 rc=0

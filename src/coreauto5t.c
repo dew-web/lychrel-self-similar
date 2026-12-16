@@ -58,7 +58,7 @@
 #define SUMF (DM - 1)
 #define MAXP 64
 
-static int B, P, OV[MAXP], PAR[MAXP + 1], OO[MAXP + 1], DELTA, PAR0, SBITS, ALIVE = 1, MAXDEPTH = 1 << 30;
+static int B, P, OV[MAXP], PAR[MAXP + 1], OO[MAXP + 1], DELTA, PAR0, SBITS, ALIVE = 1, MAXDEPTH = 1 << 30, LOOK = 1;
 static int P0, K, L, CUR_S0;
 static int TA[MAXP][4096], TB[MAXP][4096], SCB[4096][MAXP], SCA[4096][MAXP], SPD[4096][MAXP];
 
@@ -113,13 +113,14 @@ static int64_t insert(const kkey *key, int32_t parent, int s0) {
 #define DCBITS 18
 #define GW 64          /* 対の集合のビット集合の語数（B² ≤ 64·GW） */
 static int NWB;        // 実際に使う語数
-typedef struct {
+typedef struct ctx_s {
     st_t S, N, PS, PN, CS[40];
     int probe_ok, close_found, cl_mid0, cl_pair0[2], ch_s0; int64_t curidx;
     kkey *ok; int32_t *op; uint8_t *os; int64_t on, ocap;      // 新しい状態の一時置き場
     kkey *dc; uint8_t *dcv;                                      // 行き止まりの記憶（直接写像）
     long dropped, dchit, nodes, leaves, pruned_at[MAXP + 1];   // 統計: 深さ優先探索の節の数、位相 P に届いた枝、位相ごとの刈り込み
     uint64_t G[MAXP + 1][GW], GcP[MAXP + 1][GW], GcM[MAXP + 1];   // 孫の対の集合、閉じ込み最初の層の対・中央1桁の集合
+    int probe_mode, probe_found; struct ctx_s *sub; long dropped2;  // LOOK=2 用: 子の層を、生きている子が見つかるまで組んでみる作業領域
 } ctx_t;
 static void out_push(ctx_t *c, const kkey *k, int32_t parent, int s0) {
     if (c->on == c->ocap) { c->ocap = c->ocap ? 2 * c->ocap : 1 << 12; c->ok = realloc(c->ok, sizeof(kkey) * c->ocap); c->op = realloc(c->op, 4 * c->ocap); c->os = realloc(c->os, c->ocap); }
@@ -208,8 +209,10 @@ static inline int any_match(const uint64_t *b, const int *e) {
     return 0;
 }
 static inline int empty(const uint64_t *b) { for (int w = 0; w < NWB; w++) if (b[w]) return 0; return 1; }
+static void init_sets(ctx_t *c);
 static void norm_dfs(ctx_t *c, int t, int lo, int hi) {
     st_t *S = &c->S, *N = &c->N;
+    if (c->probe_mode && c->probe_found) return;
     c->nodes++;
     if (t == P) {
         c->leaves++;
@@ -225,6 +228,14 @@ static void norm_dfs(ctx_t *c, int t, int lo, int hi) {
                 else if (PAR[0] == 1) clos = any_match(c->GcP[P], N->lag[0]);
             }
             if (!child && !clos) { c->dropped++; return; }
+            if (c->probe_mode) { c->probe_found = 1; return; }               // LOOK=2 の下調べ: 生きている子が見つかった
+            if (LOOK >= 2 && child) {
+                // 2段目の先読み: N の子のうち、さらに子を持つ（か閉じられそうな）ものが1つでもあるか
+                if (!clos) clos = (OO[P] > 0 || PAR[0] == 1) ? any_match(c->GcP[P], N->lag[0]) : 0;
+                ctx_t *d = c->sub; d->S = *N; d->probe_mode = 1; d->probe_found = 0; init_sets(d);
+                for (int sm = 0; sm <= 2 * B - 2 && !d->probe_found; sm++) { int l0 = sm < B ? sm : B - 1; memset(&d->N, 0, sizeof d->N); d->ch_s0 = sm; norm_dfs(d, 0, l0, sm - l0); }
+                if (!d->probe_found && !clos) { c->dropped2++; return; }
+            }
         }
         kkey key = pack(N);
         if (find_only(&key) >= 0) return;
@@ -326,6 +337,7 @@ int main(int argc, char **argv) {
     if (2 * B - 2 >= SUMF) { fprintf(stderr, "base must be <= %d (rebuild with larger -DDB)\n", SUMF / 2); return 2; }
     if (getenv("ALIVE")) ALIVE = atoi(getenv("ALIVE"));
     if (getenv("MAXDEPTH")) MAXDEPTH = atoi(getenv("MAXDEPTH"));
+    if (getenv("LOOK")) LOOK = atoi(getenv("LOOK"));
     int cl = getenv("CORE_CAP_LOG") ? atoi(getenv("CORE_CAP_LOG")) : 24; if (cl > 31) cl = 31;
     ECAP = 1ll << cl; HCAP = 1ull << (cl + 1);
     E = malloc(sizeof(entry) * ECAP); H = malloc(sizeof(int32_t) * HCAP);
@@ -335,7 +347,7 @@ int main(int argc, char **argv) {
     nth = omp_get_max_threads();
 #endif
     ctx_t *C = calloc(nth, sizeof(ctx_t));
-    for (int i = 0; i < nth; i++) { C[i].dc = calloc(1u << DCBITS, sizeof(kkey)); C[i].dcv = calloc(1u << DCBITS, 1); }
+    for (int i = 0; i < nth; i++) { C[i].dc = calloc(1u << DCBITS, sizeof(kkey)); C[i].dcv = calloc(1u << DCBITS, 1); C[i].sub = calloc(1, sizeof(ctx_t)); }
     SBITS = 1; while ((1 << SBITS) < 2 * B - 1) SBITS++;
     NWB = (B * B + 63) / 64; if (NWB > GW || B > 64) { fprintf(stderr, "base too large for the pair bitset\n"); return 2; }
     int anyfound = 0;
@@ -401,7 +413,7 @@ int main(int argc, char **argv) {
                 C[i].on = 0; dropped += C[i].dropped; dchit += C[i].dchit; C[i].dropped = C[i].dchit = 0;
             }
             depth++; lstart = lend; lend = NE;
-            fprintf(stderr, "  s0=%d par0=%d depth %d: new %lld, stored %lld, dropped(dead) %ld, dead-cache hits %ld\n", s0, PAR0, depth, (long long)(lend - lstart), (long long)NE, dropped, dchit);
+            { long d2 = 0; for (int i = 0; i < nth; i++) d2 += C[i].dropped2; fprintf(stderr, "  s0=%d par0=%d depth %d: new %lld, stored %lld, dropped(dead) %ld, dropped by 2nd lookahead %ld\n", s0, PAR0, depth, (long long)(lend - lstart), (long long)NE, dropped, d2); }
         }
         if (L == 1 && m == 1) printf("B=%d P=%d par0=%d delta=%d  stored=%lld dropped=%ld depth=%d  ", B, P, PAR0, DELTA, (long long)NE, dropped, depth);   // coreauto2w と同じ見出し（symbolic_proof.py が読む）
         else printf("B=%d P=%d (ov %s x %d) L=%d s0=%d par0=%d delta=%d  stored=%lld dropped=%ld depth=%d  ", B, P, ovs, m, L, s0, PAR0, DELTA, (long long)NE, dropped, depth);
