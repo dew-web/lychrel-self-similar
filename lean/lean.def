@@ -1,0 +1,18 @@
+# Lean 4.19.0 の入った Apptainer イメージ（ホームの環境を変えずに使う）
+#   apptainer build --fakeroot --sandbox lean_sb lean.def
+#   apptainer exec --fakeroot --writable lean_sb sh -c 'elan toolchain install leanprover/lean4:v4.19.0 && elan default leanprover/lean4:v4.19.0 && chmod -R a+rX /opt/elan'
+#   cd lean && apptainer exec ../lean_sb lake build
+# ログインノードではイメージの圧縮（.sif）がスレッド数の制限で失敗するので、サンドボックス（ディレクトリ）で作る。
+Bootstrap: docker
+From: ubuntu:24.04
+
+%environment
+    export ELAN_HOME=/opt/elan
+    export PATH=/opt/elan/bin:$PATH
+
+%post
+    apt-get update && apt-get install -y --no-install-recommends curl ca-certificates git && rm -rf /var/lib/apt/lists/*
+    export ELAN_HOME=/opt/elan
+    curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+    sh /tmp/elan-init.sh -y --no-modify-path --default-toolchain leanprover/lean4:v4.19.0
+    chmod -R a+rX /opt/elan
