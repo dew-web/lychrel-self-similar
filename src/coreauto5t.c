@@ -111,7 +111,7 @@ static int64_t insert(const kkey *key, int32_t parent, int s0) {
 
 // ---- スレッドごとの作業領域 ----
 #define DCBITS 18
-#define GW 64          /* 対の集合のビット集合の語数（B² ≤ 64·GW） */
+#define GW 256         /* 対の集合のビット集合の語数（B² ≤ 64·GW、基数128まで） */
 static int NWB;        // 実際に使う語数
 typedef struct ctx_s {
     st_t S, N, PS, PN, CS[40];
@@ -119,7 +119,7 @@ typedef struct ctx_s {
     kkey *ok; int32_t *op; uint8_t *os; int64_t on, ocap;      // 新しい状態の一時置き場
     kkey *dc; uint8_t *dcv;                                      // 行き止まりの記憶（直接写像）
     long dropped, dchit, nodes, leaves, pruned_at[MAXP + 1];   // 統計: 深さ優先探索の節の数、位相 P に届いた枝、位相ごとの刈り込み
-    uint64_t G[MAXP + 1][GW], GcP[MAXP + 1][GW], GcM[MAXP + 1];   // 孫の対の集合、閉じ込み最初の層の対・中央1桁の集合
+    uint64_t G[MAXP + 1][GW], GcP[MAXP + 1][GW], GcM[MAXP + 1][2];   // 孫の対の集合、閉じ込み最初の層の対・中央1桁の集合
     int probe_mode, probe_found; struct ctx_s *sub; long dropped2;  // LOOK=2 用: 子の層を、生きている子が見つかるまで組んでみる作業領域
 } ctx_t;
 static void out_push(ctx_t *c, const kkey *k, int32_t parent, int s0) {
@@ -249,13 +249,13 @@ static void norm_dfs(ctx_t *c, int t, int lo, int hi) {
         if (OV[t]) N->ph[t] = h;
         if (ALIVE) {
             int lam = N->lam[t], mu = g, ov = OV[t], ph = h;
-            uint64_t *G1 = c->G[t + 1], *P1 = c->GcP[t + 1]; memset(G1, 0, 8 * NWB); memset(P1, 0, 8 * NWB); uint64_t M1 = 0;
+            uint64_t *G1 = c->G[t + 1], *P1 = c->GcP[t + 1]; memset(G1, 0, 8 * NWB); memset(P1, 0, 8 * NWB); uint64_t M1[2] = {0, 0};
             step_normal(c->G[t], G1, lam, mu, ov, ph);
             if (OO[t] > 0) step_normal(c->GcP[t], P1, lam, mu, ov, ph);
             else if (PAR[t] == 0) {
-                for (int m = 0; m < B; m++) if (c->GcM[t] >> m & 1) {
+                for (int m = 0; m < B; m++) if (c->GcM[t][m >> 6] >> (m & 63) & 1) {
                     int vv = 2 * m + lam; if ((vv >= B) != mu) continue;
-                    if (!ov) M1 |= 1ull << (vv % B); else bset(P1, (vv % B) * B + ph);
+                    if (!ov) bset(M1, vv % B); else bset(P1, (vv % B) * B + ph);
                 }
             } else {
                 uint64_t *in = c->GcP[t];
@@ -264,16 +264,16 @@ static void norm_dfs(ctx_t *c, int t, int lo, int hi) {
                     if ((ww >= B) != mu) continue;
                     bset(P1, (vv % B) * B + (ov ? ph : ww % B)); } }
             }
-            c->GcM[t + 1] = M1;
-            if (empty(G1) && empty(P1) && !M1) { c->dropped++; c->pruned_at[t]++; continue; }      // 孫も閉じ込みも作れない: この枝を打ち切る
+            c->GcM[t + 1][0] = M1[0]; c->GcM[t + 1][1] = M1[1];
+            if (empty(G1) && empty(P1) && !M1[0] && !M1[1]) { c->dropped++; c->pruned_at[t]++; continue; }      // 孫も閉じ込みも作れない: この枝を打ち切る
         }
         norm_dfs(c, t + 1, lo2, OV[t] ? S->ph[t] : h);
     }
 }
 static void init_sets(ctx_t *c) {
-    memset(c->G[0], 0, 8 * NWB); memset(c->GcP[0], 0, 8 * NWB); c->GcM[0] = 0;
+    memset(c->G[0], 0, 8 * NWB); memset(c->GcP[0], 0, 8 * NWB); c->GcM[0][0] = c->GcM[0][1] = 0;
     for (int sm = 0; sm <= 2 * B - 2; sm++) { int lo = sm < B ? sm : B - 1; bset(c->G[0], lo * B + sm - lo); }
-    if (PAR[0] == 0) { for (int m = 0; m < B; m++) c->GcM[0] |= 1ull << m; }
+    if (PAR[0] == 0) { for (int m = 0; m < B; m++) bset(c->GcM[0], m); }
     else memcpy(c->GcP[0], c->G[0], 8 * NWB);
 }
 
@@ -349,7 +349,7 @@ int main(int argc, char **argv) {
     ctx_t *C = calloc(nth, sizeof(ctx_t));
     for (int i = 0; i < nth; i++) { C[i].dc = calloc(1u << DCBITS, sizeof(kkey)); C[i].dcv = calloc(1u << DCBITS, 1); C[i].sub = calloc(1, sizeof(ctx_t)); }
     SBITS = 1; while ((1 << SBITS) < 2 * B - 1) SBITS++;
-    NWB = (B * B + 63) / 64; if (NWB > GW || B > 64) { fprintf(stderr, "base too large for the pair bitset\n"); return 2; }
+    NWB = (B * B + 63) / 64; if (NWB > GW || B > 128) { fprintf(stderr, "base too large for the pair bitset\n"); return 2; }
     int anyfound = 0;
     for (int s0 = s0lo; s0 <= s0hi; s0++) for (PAR0 = 0; PAR0 <= 1; PAR0++) {
         PAR[0] = PAR0; OO[0] = 0;
