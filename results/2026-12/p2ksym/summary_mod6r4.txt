@@ -1,0 +1,24 @@
+== k3_mod6r4.txt (B ≡ 4 mod 6; job stopped before finishing all signals)
+   001011 W%3= 2 {'no-root': 158, 'TOO': 480}
+   001101 W%3= 1 {'no-root': 158, 'TOO': 480}
+   010011 W%3= 1 {'no-root': 158, 'TOO': 480}
+   010101 W%3= 0 {'TOO': 2048}
+   101010 W%3= 0 {'TOO': 2048}
+   101100 W%3= 2 {'no-root': 158, 'TOO': 480}
+   110010 W%3= 2 {'no-root': 158, 'TOO': 480}
+   110100 W%3= 1 {'no-root': 158, 'TOO': 480}
+== k4_mod6r4.txt (B ≡ 4 mod 6; job stopped before finishing all signals)
+   00101011 W%3= 1 {'no-root': 322, 'TOO': 852}
+   00101101 W%3= 0 {'no-root': 158, 'TOO': 806}
+   00110011 W%3= 0 {'no-root': 122, 'TOO': 108}
+   00110101 W%3= 2 {'no-root': 177}
+   10101010 W%3= 2 {'TOO': 2048}
+   10101100 W%3= 1 {'no-root': 322, 'TOO': 852}
+   10110010 W%3= 1 {'no-root': 322, 'TOO': 852}
+   10110100 W%3= 0 {'no-root': 158, 'TOO': 806}
+== k5_mod6r4.txt (B ≡ 4 mod 6; job stopped before finishing all signals)
+   0010101011 W%3= 0 {'no-root': 158, 'TOO': 256}
+   1010101010 W%3= 1 {'TOO': 2048}
+== k6_mod6r4.txt (B ≡ 4 mod 6; job stopped before finishing all signals)
+   001010101011 W%3= 2 {'no-root': 44}
+   101010101010 W%3= 0 {'TOO': 2048}
