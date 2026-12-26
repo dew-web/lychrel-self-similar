@@ -1,0 +1,5 @@
+B≡1 (mod 8): no-root size=8 valid for B>=9
+B≡5 (mod 8): no-root size=8 valid for B>=13
+B≡3 (mod 8): no-root size=8 valid for B>=11
+B≡7 (mod 8): no-root size=8 valid for B>=15
+largest threshold: 15 time 0.1s
