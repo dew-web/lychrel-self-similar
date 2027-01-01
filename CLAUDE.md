@@ -1,6 +1,7 @@
 # 引き継ぎメモ（Claude Code・新しいチャット向け）
 
-**最新のまとめ（2026-11-16）:** https://claude.ai/artifact/99sYx47NsWgTzkrHsrPvtE
+**総まとめ（2027-01-01、証明・結果・実験一覧・経緯）:** https://claude.ai/artifact/C4DdQN7xVPFb8pYgTcyfJr（Claude Docs のドキュメント ID: 598789e3-6c4e-41a2-b92c-d014b759c1d3）
+以前のまとめ（2026-11-16）: https://claude.ai/artifact/99sYx47NsWgTzkrHsrPvtE
 （Claude Docs のドキュメント ID: 42063666-dcc3-4db3-adbb-708a1f90284f。タブ「まとめ」「別のPCで計算する」「数値データ」）
 別の PC での実行手順は `docs/RUNBOOK.md`。動作確認は `make check`。
 
